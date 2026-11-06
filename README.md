@@ -30,10 +30,12 @@ se usa así: `img/nombre-de-la-foto.webp`. Conviene subirlas livianas (menos de 
 
 ## Lo que falta completar
 
-- **El WhatsApp de cada local.** En la v2 está en un solo lugar (`phone:` en la configuración del armador, cerca del final del archivo). Hoy los botones mandan al WhatsApp central de Sotavento
-  (`wa.me/5491149715679`). Cámbienlo por el del local. **Ojo con el formato:** `wa.me/549` + código
-  de área sin 0 + número sin 15. Ejemplo para un celular de Pergamino (02477) 15 123456:
-  `wa.me/5492477123456`. Si falta el **9** después del 54, WhatsApp dice que el número no es válido.
+- **El WhatsApp de cada local.** Hoy todas las páginas mandan al WhatsApp central de Sotavento
+  (`5491149715679`), y ese número aparece **entre 10 y 15 veces** en cada página (botones, menú y,
+  en la v2, también el armador). Hay que cambiarlo **en todas**: lo más fácil es pedirle a Claude
+  "reemplazá 5491149715679 por <número del local> en todo el archivo". **Ojo con el formato:**
+  `549` + código de área sin 0 + número sin 15. Ejemplo, un celular de Pergamino (02477) 15 123456:
+  `5492477123456`. Si falta el **9** después del 54, WhatsApp dice que el número no es válido.
 - **La dirección del showroom de Neuquén** (la de Pergamino ya está).
 - El mail de contacto de cada local, si tienen uno propio (hoy dice `hola@sotaventoliving.com.ar`).
 
