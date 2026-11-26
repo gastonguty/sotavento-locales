@@ -184,11 +184,7 @@
     @media (min-width: 1360px) { .hero-panel { padding-left: calc((100vw - 1360px) / 2 + var(--gutter)); } }
 
     .js .hero-img { transform: scale(1.06); transition: transform 1800ms var(--ease); }
-    .js .hero-anim { opacity: 0; transform: translateY(16px); transition: opacity 700ms var(--ease), transform 900ms var(--ease); }
     .js.ready .hero-img { transform: none; }
-    .js.ready .hero-anim { opacity: 1; transform: none; }
-    .js.ready .hero-anim.d1 { transition-delay: 110ms; }
-    .js.ready .hero-anim.d2 { transition-delay: 220ms; }
 
     /* ---------- Bloques ---------- */
     .block { padding: clamp(72px, 10vw, 140px) 0; }
@@ -452,6 +448,9 @@
     @media (min-width: 900px) { .floating-wa { display: grid; } }
     .mbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 70; display: flex; gap: 8px; padding: 10px var(--gutter) calc(10px + env(safe-area-inset-bottom, 0px)); background: var(--paper); border-top: 1px solid var(--line-strong); transform: translateY(110%); transition: transform 300ms var(--ease); }
     .mbar.show { transform: none; }
+    .mbar.en-armar .btn-ink { display: none; }
+    .mbar.en-armar { justify-content: flex-end; background: transparent; border-top-color: transparent; pointer-events: none; }
+    .mbar.en-armar .btn-wa { pointer-events: auto; background: #25D366; color: #fff; border-radius: 50%; height: 54px; box-shadow: 0 8px 24px rgba(0,0,0,.25); }
     .mbar .btn { flex: 1; min-height: 50px; }
     .mbar .btn-wa { flex: 0 0 auto; width: 54px; padding: 0; }
     .mbar .btn-wa svg { width: 24px; height: 24px; }
@@ -878,7 +877,7 @@
             <h3>Lona acrílica, no poliéster</h3>
             <p>La mayoría de los muebles de exterior se tapizan con poliéster. Sotavento usa lona acrílica, la misma familia textil que los astilleros eligen para las velas: resiste el sol sin decolorarse, repele el agua y no junta humedad ni hongos. Dura de tres a cinco veces más que el poliéster.</p>
             <ul class="fabric-points">
-              <li>Certificada anti-UV y anti-moho</li>
+              <li>Anti-UV y anti-moho</li>
               <li>Lavable con agua y jabón neutro</li>
               <li>Garantía de 2 años en la estructura de aluminio</li>
             </ul>
@@ -1066,6 +1065,8 @@
     var hero = $('.hero');
     function onScroll() {
       if (mbar && hero) mbar.classList.toggle('show', window.scrollY > hero.offsetHeight * 0.8);
+      var armar = document.getElementById('armar');
+      if (mbar && armar) { var r = armar.getBoundingClientRect(); mbar.classList.toggle('en-armar', r.top < window.innerHeight * 0.5 && r.bottom > window.innerHeight * 0.5); }
     }
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
