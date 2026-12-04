@@ -7,27 +7,24 @@ dentro del sitio oficial. Quedó **una sola versión por ciudad** (la del armado
 |---|---|---|
 | `neuquen/` | **Página definitiva de Neuquén** (la que posiciona en Google) | https://sotaventoliving.com.ar/neuquen/ |
 | `pergamino/` | **Página definitiva de Pergamino** | https://sotaventoliving.com.ar/pergamino/ |
-| `neuquen2/` | Copia de `neuquen/` en la dirección vieja (a la que hoy apuntan los anuncios) | https://sotaventoliving.com.ar/neuquen2/ |
-| `pergamino2/` | Copia de `pergamino/` en la dirección vieja | https://sotaventoliving.com.ar/pergamino2/ |
-| `neuquen1/`, `pergamino1/` | Versión anterior (v1). No se mejora más | https://sotaventoliving.com.ar/neuquen1/ · `/pergamino1/` |
+| `neuquen1/`, `neuquen2/`, `pergamino1/`, `pergamino2/` | Versiones viejas. Ya no se ven: sus direcciones llevan a la definitiva de su ciudad | — |
 
-Las carpetas viejas (`…1` y `…2`) no aparecen en Google (`noindex`) y le indican al buscador que la
-página buena es la definitiva (`canonical`). Se borran cuando se complete el paso de abajo.
+Las carpetas viejas se pueden borrar cuando los anuncios apunten a las direcciones nuevas (ver abajo).
 
 **Todo lo que guardan acá se publica solo, en uno o dos minutos.** No hace falta pedirle nada a nadie.
 
-## Paso pendiente (Gastón): pasar a las direcciones nuevas
+## Direcciones nuevas: hecho (04/12)
 
-1. **Habilitar las direcciones** `/neuquen/` y `/pergamino/` en el sitio principal (hoy dan «no encontrada»).
-2. Comprobar que https://sotaventoliving.com.ar/neuquen/ y https://sotaventoliving.com.ar/pergamino/ abren bien.
-3. Recién ahí, **redirigir con 308** (permanente): `/neuquen1` y `/neuquen2` → `/neuquen/`; `/pergamino1` y
-   `/pergamino2` → `/pergamino/`. No antes: si la dirección nueva no está habilitada, la redirección rompe
-   lo que hoy está publicado y los anuncios.
-4. Cambiar el destino de los anuncios a la dirección nueva y borrar las carpetas `neuquen1/`, `neuquen2/`,
-   `pergamino1/` y `pergamino2/`.
+- https://sotaventoliving.com.ar/neuquen/ y https://sotaventoliving.com.ar/pergamino/ ya están publicadas.
+- Las viejas (`/neuquen1`, `/neuquen2`, `/pergamino1`, `/pergamino2`) llevan solas a la nueva de su ciudad
+  (redirección 308, conserva los `utm`, `gclid` y `fbclid` de los anuncios). Lo hace el `vercel.json` del
+  sitio principal, no este repositorio.
+- **Falta (de ustedes):** cambiar el destino de los anuncios a la dirección nueva y, cuando ya nadie entre por
+  las viejas, borrar las carpetas `neuquen1/`, `neuquen2/`, `pergamino1/` y `pergamino2/`. Mientras
+  existan, nadie las ve (la redirección las tapa), así que ya no hace falta repetir los cambios en las copias.
 
-Mientras tanto, en las copias `neuquen2/` y `pergamino2/` el enlace del pie a la otra ciudad
-(`/pergamino/`, `/neuquen/`) da «no encontrada»: se arregla solo con el paso 1.
+**Este repositorio es público** (así Vercel publica lo que sube cualquiera del equipo): nunca suban claves,
+contraseñas ni datos de clientes.
 
 ## Cómo cambiar algo (sin instalar nada)
 
@@ -37,11 +34,7 @@ Los `index.html` **se editan a mano**: son la fuente de verdad. El generador vie
 1. Entrá a este repositorio en github.com con tu usuario.
 2. Abrí la carpeta de tu ciudad (`neuquen/` o `pergamino/`) y después `index.html`.
 3. Tocá el **lápiz** (arriba a la derecha), hacé el cambio y apretá **Commit changes**.
-4. **Mientras existan las copias**, repetí el mismo cambio en `neuquen2/` o `pergamino2/`. Tienen que ser
-   iguales a la definitiva salvo cuatro líneas del principio del archivo: `robots` (`noindex, follow`),
-   `og:url`, `og:image` y `twitter:image` (que apuntan a la propia carpeta para que la vista previa al
-   compartir funcione). El `canonical` apunta siempre a la definitiva.
-5. Esperá un par de minutos y recargá la página de tu ciudad.
+4. Esperá un par de minutos y recargá la página de tu ciudad.
 
 Si trabajan con Claude, pueden pasarle el `index.html`, pedirle el cambio y pegar el resultado.
 
