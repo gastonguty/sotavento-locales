@@ -7,9 +7,8 @@ dentro del sitio oficial. Quedó **una sola versión por ciudad** (la del armado
 |---|---|---|
 | `neuquen/` | **Página definitiva de Neuquén** (la que posiciona en Google) | https://sotaventoliving.com.ar/neuquen/ |
 | `pergamino/` | **Página definitiva de Pergamino** | https://sotaventoliving.com.ar/pergamino/ |
-| `neuquen1/`, `neuquen2/`, `pergamino1/`, `pergamino2/` | Versiones viejas. Ya no se ven: sus direcciones llevan a la definitiva de su ciudad | — |
 
-Las carpetas viejas se pueden borrar cuando los anuncios apunten a las direcciones nuevas (ver abajo).
+Las carpetas viejas (`neuquen1/`, `neuquen2/`, `pergamino1/`, `pergamino2/`) se borraron el 04/12: los anuncios ya apuntan a las direcciones nuevas.
 
 **Todo lo que guardan acá se publica solo, en uno o dos minutos.** No hace falta pedirle nada a nadie.
 
@@ -19,9 +18,8 @@ Las carpetas viejas se pueden borrar cuando los anuncios apunten a las direccion
 - Las viejas (`/neuquen1`, `/neuquen2`, `/pergamino1`, `/pergamino2`) llevan solas a la nueva de su ciudad
   (redirección 308, conserva los `utm`, `gclid` y `fbclid` de los anuncios). Lo hace el `vercel.json` del
   sitio principal, no este repositorio.
-- **Falta (de ustedes):** cambiar el destino de los anuncios a la dirección nueva y, cuando ya nadie entre por
-  las viejas, borrar las carpetas `neuquen1/`, `neuquen2/`, `pergamino1/` y `pergamino2/`. Mientras
-  existan, nadie las ve (la redirección las tapa), así que ya no hace falta repetir los cambios en las copias.
+- Los anuncios de Google ya apuntan a las direcciones nuevas y las carpetas viejas se borraron (04/12). La
+  redirección del sitio principal tiene que quedar: hay enlaces viejos dando vueltas.
 
 **Este repositorio es público** (así Vercel publica lo que sube cualquiera del equipo): nunca suban claves,
 contraseñas ni datos de clientes.
